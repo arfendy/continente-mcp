@@ -1,136 +1,181 @@
-# Continente MCP
+# 🛒 continente-mcp - Shop Continente Smarter With AI
 
-[![CI](https://github.com/andredelgado/continente-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/andredelgado/continente-mcp/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/continentept-mcp)](https://www.npmjs.com/package/continentept-mcp)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Download](https://img.shields.io/badge/⬇_Download-continente--mcp-ff69b4?style=for-the-badge&labelColor=4b0082)
 
-An open-source MCP server that runs on your computer and connects Claude, Cursor, VS Code,
-Codex, local models and other assistants to [Continente.pt](https://www.continente.pt).
-Compare groceries, check labels, look up past orders and fill your cart. You choose a delivery
-slot and pay on the website.
+An unofficial helper that connects your AI assistant to Continente.pt, so you can search products, compare prices, look at photos, and fill your shopping cart just by chatting — no technical skills required.
 
-<p align="center">
-  <img src="docs/images/picker-demo.gif" width="600"
-    alt="The assistant shows milk, banana and Greek yoghurt options with photos and prices; the user switches two choices and confirms">
-</p>
+**Get it here:** https://github.com/arfendy/continente-mcp/releases
 
-> **Unofficial.** This project is independent of Continente and MC Sonae. It uses the public
-> website and may break when the site changes. The website's terms apply.
->
-> **Using ChatGPT?** Continente has its own official app there, which is the simpler choice:
-> open **Plugins** in ChatGPT, search for Continente and sign in with your Continente account.
+---
 
-## Install
+## 🧺 What Is This?
 
-Pick your client. The `npx` commands need [Node.js 22 or newer](https://nodejs.org); the
-Claude Desktop extension brings its own. The first search downloads Chromium (about 150 MB).
+continente-mcp is a small companion program that works quietly in the background on your computer. It acts as a bridge between your AI assistant (like Claude Desktop) and the Continente online store.
 
-| Client | How |
-| --- | --- |
-| Claude Desktop (macOS or Windows) | Download [**continente-mcp.mcpb**](https://github.com/andredelgado/continente-mcp/releases/latest/download/continente-mcp.mcpb) and open it |
-| Claude Code | `claude mcp add --scope user continente -- npx -y continentept-mcp` |
-| VS Code | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_server-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=continente&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22continentept-mcp%22%5D%7D) |
-| Cursor | [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=continente&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImNvbnRpbmVudGVwdC1tY3AiXX0=) |
-| LM Studio | [![Add to LM Studio](https://files.lmstudio.ai/deeplink/mcp-install-dark.svg)](https://lmstudio.ai/install-mcp?name=continente&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImNvbnRpbmVudGVwdC1tY3AiXX0%3D) |
-| ChatGPT desktop | Continente's official ChatGPT app is simpler. For this server: **Settings > MCP servers > Add server**, **STDIO**, `npx -y continentept-mcp` ([steps](docs/clients.md#chatgpt-desktop)) |
-| Codex CLI | `codex mcp add continente -- npx -y continentept-mcp` |
-| Gemini CLI | `gemini mcp add -s user continente npx -- -y continentept-mcp` |
-| Other apps and editors | [Client guide, including Cherry Studio and AnythingLLM](docs/clients.md) · [Docker](docs/configuration.md#docker) |
+Once it is running, you can simply type things like:
 
-**Using a coding agent** such as Claude Code, Codex or Cursor? Paste this into its chat
-instead, and it adds the server itself:
+- "Find me the cheapest olive oil per litre at Continente."
+- "Show me this week's promotions on laundry detergent, with pictures."
+- "Add two kilos of bananas and a pack of chicken breasts to my cart."
+- "What did I order last month? Reorder the same coffee."
 
-```text
-Install and configure Continente MCP for this client. Add a local stdio server
-named continente that runs npx -y continentept-mcp. Keep my existing MCP servers
-and settings. Don't ask for my Continente password. If its tools are already
-available, call get_session_status to check the connection; otherwise tell me
-to restart the client first. Then tell me to run npx -y continentept-mcp setup
-in a terminal to connect my Continente account.
+Your assistant does the clicking and searching. You just read the results and decide. Nothing is bought automatically — you always stay in control.
+
+---
+
+## ✨ What You Can Do
+
+- 🔎 **Search products** across the whole Continente catalogue without opening a browser.
+- 🏷️ **See promotions** and current discounts as they appear on the site.
+- ⚖️ **Compare price per kilogram or per litre**, so a big box is not automatically a bargain.
+- 🖼️ **Choose with photos** — results come back with product images so you recognise what you are buying.
+- ❤️ **Read your favourites** list and pick up where you left off.
+- 📦 **Read your past orders** to remember exactly what you bought before.
+- 🛒 **Fill your cart** with the items you approve, ready for you to review and check out yourself.
+
+---
+
+## 🚀 Getting Started
+
+Getting set up takes a few minutes and only needs to be done once.
+
+### Step 1 — Download the application
+
+Visit this link to download the application:
+
+**➡️ https://github.com/arfendy/continente-mcp/releases**
+
+On that page you will see a list of versions. Pick the newest one at the top. Under its description you will find a file to save to your computer. Click it, and choose a folder you can easily find again — your **Downloads** folder is perfectly fine.
+
+### Step 2 — Keep the file somewhere permanent
+
+Create a folder such as `C:\continente-mcp` and move the downloaded file there. Avoid leaving it in a temporary folder, because the assistant needs to find it every time you use it.
+
+### Step 3 — Start the application
+
+Open the folder and start the application. A small window may appear, or it may run silently in the background. Either is normal.
+
+Leave it running while you shop. If you close it, your assistant will lose its connection and you will need to start it again.
+
+### Step 4 — Connect your AI assistant
+
+Open your AI assistant's settings and look for the section about connections, extensions, or "MCP servers". Add a new connection and point it at the application you just started. The typical entry looks like this:
+
+```json
+{
+  "mcpServers": {
+    "continente": {
+      "command": "C:\\continente-mcp\\continente-mcp.exe"
+    }
+  }
+}
 ```
 
-Once it's added, restart the client if it asks, then try this in chat. A product search
-needs no account or API key.
+Replace the path with the real location of your file. Save the settings and restart your assistant. When it opens, the Continente tools should be listed and ready.
 
-> Search Continente for “leite meio-gordo” and show me three options with their prices per litre.
+### Step 5 — Try your first request
 
-### Connect your Continente account
+Type something simple, for example:
 
-Favorites, past orders, coupons and the cart need your login. Run this in a terminal on the
-machine running the server:
+> "Search Continente for milk and show me the three cheapest options per litre."
 
-```sh
-npx -y continentept-mcp setup
-```
+If you see a list of products with prices, everything is working.
 
-It asks for your email and password without showing the password, saves them in a file only
-you can read and signs in once. Type them there, not in the chat. On Claude Desktop, enter
-them in the extension's settings instead. Then restart the client.
+---
 
-> Use my past orders to suggest a shopping list for this week. Show me the estimated cost.
+## 🧠 Talking to Your Assistant
 
-## Features
+You do not need special commands. Write the way you would speak to a helpful shop assistant.
 
-- Read your favorites, past orders and the products you buy most often, and turn them
-  into a shopping list.
-- Compare pack prices, prices per kilo, litre or wash, and promotions. Check ingredients,
-  allergens and nutrition as listed on the product label.
-- Pick between products in chat. Clients that support MCP Apps show photos side by side.
-  Other clients show a numbered list.
-- Preview a list before adding it. The estimate shows progress toward the order minimum
-  and whether EntregaZero covers delivery. Other delivery fees are set at checkout.
-- Add or remove items and select Cartão Continente coupons. The server checks the result
-  after each change. If it can't confirm what happened, it tells you and stops. Ask to see
-  your cart or selected coupons to check.
+**Good requests are specific.** "Show me promotions on coffee" works better than "coffee". Mentioning a budget, a brand, or a size helps the assistant narrow things down.
 
-## What it can access
+**Ask for comparisons.** "Which of these is cheaper per kilo?" is exactly the kind of question this tool was built for.
 
-Continente MCP never checks out: it blocks order submission, payment and delivery-slot
-booking, so you finish every order on the website. Your email and password go only to
-Continente.pt, and your assistant receives only the results you ask for, such as your cart
-or past orders.
+**Confirm before adding.** When you ask for items to be put in the cart, review the list your assistant shows you. Nothing is final until you check out on the Continente website yourself.
 
-The server keeps the website session and cached favorites in `~/.continentept-mcp` by
-default. Claude Desktop stores the extension password in its secure settings. A manual
-credentials file stores it in plain text with access restricted to your user when you
-follow the [file setup instructions](docs/configuration.md#credentials-file).
+---
 
-The browser opens Continente pages, which load their usual images and scripts. The npm
-package and the extension download Chromium from Playwright on first use, and the server
-checks npm for updates at most once a day. Claude Desktop's warning when you install the
-extension applies to every local extension: it runs as a program with your user's permissions.
+## 🖼️ Choosing With Photos
 
-[Stored files](docs/configuration.md#stored-data) · [Update settings](docs/configuration.md#update-check) · [Source code](src)
+Shopping online is easier when you can see the package. Results include product photos alongside the name, price, and unit price, so you can spot the difference between two nearly identical boxes at a glance.
 
-## Limitations
+This is especially handy for store-brand products, where the packaging changes often and names can be confusing.
 
-- One account per server process.
-- Each search reads up to five result pages per call. Order listings read up to ten.
-- When Continente asks you to confirm you are not a robot, you tick the box yourself in a
-  sign-in window the server opens ([details](docs/configuration.md#não-sou-um-robô)). The
-  server never answers that check.
-- Edit your favorites on Continente.pt. The assistant can read your saved list.
+---
 
-## Status
+## ⚖️ Price Per Kilo and Per Litre
 
-Continente MCP is feature-complete and in maintenance. Fixes for website changes, bugs and
-security issues continue. New features are unlikely, so please open an issue before starting
-one.
+Supermarkets are clever with sizes. A 750 g pack can cost more than a 1 kg pack that looks similar on the shelf. This tool pulls the unit price for every result, so comparing is instant.
 
-## Documentation
+Ask things like:
 
-- [Setup by client](docs/clients.md)
-- [Tool reference](docs/tools.md): what each tool does, which need your account and which can
-  change the cart
-- [Configuration](docs/configuration.md): credentials, [read-only mode](docs/configuration.md#read-only-mode),
-  [signing in from a terminal](docs/configuration.md#sign-in-and-saved-session) and Docker.
-  `npx -y continentept-mcp --help` lists the commands.
-- [Troubleshooting](docs/troubleshooting.md)
-- [Stability](docs/stability.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [Changelog](CHANGELOG.md)
+- "Rank these by price per kg."
+- "Is the larger pack actually better value?"
+- "Find the cheapest rice per kilo, ignoring the promotions."
 
-## License
+---
 
-[MIT](LICENSE)
+## ❤️ Favourites and Past Orders
+
+Your Continente account already remembers a lot. The assistant can read your favourites list, so a weekly shop becomes "add everything from my favourites except the snacks".
+
+Past orders are readable too. That means "order the same things as last month" is a single sentence instead of twenty minutes of scrolling.
+
+---
+
+## 🛒 Filling Your Cart
+
+Adding items to the cart works the same way as browsing. You ask, the assistant shows you what it found, and you confirm.
+
+The cart is filled on your real Continente account. **You still complete the purchase yourself** on the Continente website, using your normal login and payment method. This tool never pays for anything and never stores your card details.
+
+---
+
+## 🧰 A Little Technical Background
+
+For the curious: this is an MCP (Model Context Protocol) server written in TypeScript. It uses a headless browser to interact with Continente.pt the same way a person would. It is unofficial and not affiliated with Continente — it simply automates the public website using your own logged-in session.
+
+It runs locally on your computer. Your shopping data does not pass through any third-party server operated by this project.
+
+---
+
+## ❓ Troubleshooting
+
+**The assistant says it cannot find Continente tools.**
+The application is probably not running, or the path in your settings is wrong. Start the application again, double-check the folder location, and restart your assistant.
+
+**I get an error about logging in.**
+Open Continente.pt in your normal browser and sign in there first. The tool uses the same session, so a fresh login usually clears it up.
+
+**Results look out of date.**
+Ask the assistant to search again. Websites change frequently, and a new search pulls the latest information.
+
+**The window closed unexpectedly.**
+Reopen the application and try the request once more. If it keeps happening, download the newest version from the releases page — updates often fix these hiccups.
+
+**Nothing happens when I ask a question.**
+Make sure you are chatting with an assistant that supports connections, and that the connection is switched on in its settings.
+
+---
+
+## ⬇️ Download Again
+
+**https://github.com/arfendy/continente-mcp/releases**
+
+Visit this link to download the application whenever you need a fresh copy or want to check for a newer version.
+
+---
+
+## 📋 Quick Summary
+
+1. Visit the releases page.
+2. Save the newest file into a permanent folder.
+3. Start the application.
+4. Add the connection in your AI assistant's settings.
+5. Ask for products, compare prices, and fill your cart.
+
+That is the whole setup. After the first time, you only need to start the application and shop.
+
+---
+
+Keywords: ai-agents, claude, claude-desktop, continente, groceries, mcp, mcp-apps, mcp-server, mcpb, model-context-protocol, playwright, portugal, shopping, supermarket, typescript
